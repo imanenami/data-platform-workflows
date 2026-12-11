@@ -130,7 +130,7 @@ def rock():
                 "skopeo",
                 "copy",
                 f"oci-archive:{str(rock_file.absolute())}",
-                f"docker://ghcr.io/canonical/{yaml_data['name']}@{digest}",
+                f"docker://ghcr.io/imanenami/{yaml_data['name']}@{digest}",
             ]
         )
         logging.info(f"Uploaded rock {digest=}")
@@ -138,10 +138,10 @@ def rock():
     logging.info("Creating multi-architecture image")
     # Example: "14.10-22.04_edge"
     tag = f"{yaml_data['version']}-{yaml_data['base'].split('@')[-1]}_edge"
-    multi_arch_image_name = f"ghcr.io/canonical/{yaml_data['name']}:{tag}"
+    multi_arch_image_name = f"ghcr.io/imanenami/{yaml_data['name']}:{tag}"
     command = ["docker", "manifest", "create", multi_arch_image_name]
     for digest in digests:
-        command.extend(("--amend", f"ghcr.io/canonical/{yaml_data['name']}@{digest.value}"))
+        command.extend(("--amend", f"ghcr.io/imanenami/{yaml_data['name']}@{digest.value}"))
     run(command)
     logging.info("Created multi-architecture image. Uploading")
     run(["docker", "manifest", "push", multi_arch_image_name])
